@@ -61,7 +61,7 @@ export const refreshTokens = async (req, res) => {
 
 export const sendVerificationEmail = async (req, res) => {
 	const user = await userService.getUserByEmail(req.user.email);
-	if (!!user.confirmed) {
+	if (user.confirmed) {
 		throw new APIError('Email verified', 400, true);
 	}
 	const verifyEmailToken = await tokenService.generateVerifyEmailToken(req.user);
